@@ -29,8 +29,8 @@ is the receipt.
 
 ## Install
 
-**Claude (web, desktop, mobile).** Download `ai-wrapped.zip` from the
-[latest release](../../releases/latest), or zip the `skills/ai-wrapped` folder yourself. In Claude, go to
+**Claude (web, desktop, mobile).** Download [`dist/ai-wrapped.zip`](dist/ai-wrapped.zip) (click **Download raw
+file** on that page), or zip the `skills/ai-wrapped` folder yourself. In Claude, go to
 **Customize > Skills**, click **+**, then **Create skill > Upload a skill**, and pick the zip. Skills need
 code execution to be turned on.
 
@@ -112,6 +112,7 @@ skills/ai-wrapped/
 ├── assets/example-data.json  sample data for a made-up person
 ├── scripts/                  counting, building, QA, carousel and video
 └── references/               data sources, card catalog, tokens and lines, privacy
+dist/ai-wrapped.zip           the same folder, zipped for upload in Claude
 ```
 
 ## Credits
