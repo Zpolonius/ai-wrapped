@@ -5,8 +5,8 @@ FONT_CACHE = os.path.expanduser("~/.cache/ai-wrapped-fonts")
 FACES = [("Sofia Sans Condensed", "sofia-sans-condensed", [700, 800]), ("Instrument Sans", "instrument-sans", [400, 600]),
          ("IBM Plex Mono", "ibm-plex-mono", [700]), ("IBM Plex Sans", "ibm-plex-sans", [400, 600]),
          ("Archivo Black", "archivo-black", [400]), ("Space Grotesk", "space-grotesk", [400, 600]),
-         ("Source Serif 4", "source-serif-4", [700]), ("Inter", "inter", [400, 600])]
-LOOKS = ["kvittering", "blueprint", "riso", "avis"]
+         ("Source Serif 4", "source-serif-4", [700]), ("Inter", "inter", [400, 600, 800])]
+LOOKS = ["kvittering", "blueprint", "riso", "avis", "midnight"]
 
 def font_css():
     """Install the fonts from npm once (Google Fonts are often blocked in sandboxes) and return @font-face rules."""

@@ -7,12 +7,12 @@
 <meta name="claude:search" content="A personal year-in-review story of one person's AI use, built as cards you swipe through like Spotify Wrapped. Each card shows one big number with a chart: commits, hours of the day, languages, projects, skills and lessons, ending with a receipt. Animated, autoplaying, with four switchable looks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&family=IBM+Plex+Mono:wght@700&family=IBM+Plex+Sans:wght@400;600&family=Archivo+Black&family=Space+Grotesk:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&family=IBM+Plex+Mono:wght@700&family=IBM+Plex+Sans:wght@400;600&family=Archivo+Black&family=Space+Grotesk:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: personal annual report, proud and a little nerdy
    IDEA a webshop order: the year is a basket, each card an order line, the last card the receipt
    PICTURE one large graphic per card: month bars, unit dots, a 24-hour clock, rows, before/after, receipt
-   COLOUR four looks on the same variables (receipt, blueprint, riso, newspaper); each look is one fixed world
+   COLOUR five looks on the same variables (receipt, blueprint, riso, newspaper, midnight); each look is one fixed world
    TYPE per look: condensed sans, mono, heavy grotesk or serif display + a plain text face
    LAYOUT full-screen cards that snap sideways; number and title on top, graphic fills the rest, controls at the bottom */
 :root,:root[data-look=kvittering]{color-scheme:dark;--app:#0d1410;--nav:#fff;--fd:"Sofia Sans Condensed","Arial Narrow",sans-serif;--fb:"Instrument Sans",system-ui,sans-serif;--hw:800;--r:20px;--rs:6px;
@@ -29,6 +29,17 @@
 :root[data-look=avis]{color-scheme:light;--app:#fff;--nav:#121212;--fd:"Source Serif 4",Georgia,serif;--fb:Inter,system-ui,sans-serif;--hw:700;--r:0px;--rs:0px;
 --A-bg:#fff;--A-fg:#121212;--A-hl:#e3120b;--A-alt:#f1f1f1;--B-bg:#e3120b;--B-fg:#fff;--B-hl:#fff;--B-alt:#121212;
 --C-bg:#121212;--C-fg:#fff;--C-hl:#e3120b;--C-alt:#fff;--D-bg:#eef1f3;--D-fg:#121212;--D-hl:#e3120b;--D-alt:#fff;--slip:#fff;--slip-ink:#121212;--acc:#e3120b;--tex:none}
+:root[data-look=midnight]{color-scheme:dark;--app:#0c0c0c;--nav:#e8e8e8;--fd:Inter,system-ui,sans-serif;--fb:Inter,system-ui,sans-serif;--hw:800;--r:24px;--rs:6px;
+--A-bg:#131313;--A-fg:#e8e8e8;--A-hl:#3b82f6;--A-alt:#232323;--B-bg:#2563eb;--B-fg:#fff;--B-hl:#fff;--B-alt:#0c0c0c;
+--C-bg:#0f0f0f;--C-fg:#e8e8e8;--C-hl:#41A447;--C-alt:#232323;--D-bg:#efedf7;--D-fg:#17151f;--D-hl:#7c3aed;--D-alt:#fff;--slip:#efedf7;--slip-ink:#17151f;--acc:#8b3ff1;--tex:none}
+/* Midnight: Midnight Kinetic from zpolonius.dk - hairline borders, the blue-violet gradient, Inter tight, small caps labels */
+:root[data-look=midnight] .tA,:root[data-look=midnight] .tC{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+:root[data-look=midnight] .tB{background-image:linear-gradient(135deg,#2563eb,#7c3aed)}
+:root[data-look=midnight] .tD{background-image:linear-gradient(135deg,transparent 49.6%,rgba(23,21,31,.06) 50%,transparent 50.4%),linear-gradient(45deg,transparent 49.6%,rgba(23,21,31,.05) 50%,transparent 50.4%);background-size:auto}
+:root[data-look=midnight] .big,:root[data-look=midnight] h1,:root[data-look=midnight] h2{letter-spacing:-.045em}
+:root[data-look=midnight] .line{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+:root[data-look=midnight] .tA .big{padding:0 .12em .14em 0;margin-bottom:-.14em;background:linear-gradient(135deg,#418FFF,#9b51e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-look=midnight] .looks button[aria-pressed=true]{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--app);color:var(--nav);font:16px/1.5 var(--fb);overflow:hidden;transition:background .4s}
@@ -153,7 +164,7 @@ p{margin:0;max-width:44ch}
 .empty{padding:24px;font-size:16px}
 </style>
 <div class="app">
-<div class="looks" id="looks" role="group"><button type="button" data-l="kvittering">Receipt</button><button type="button" data-l="blueprint">Blueprint</button><button type="button" data-l="riso">Riso</button><button type="button" data-l="avis">Newspaper</button></div>
+<div class="looks" id="looks" role="group"><button type="button" data-l="kvittering">Receipt</button><button type="button" data-l="blueprint">Blueprint</button><button type="button" data-l="riso">Riso</button><button type="button" data-l="avis">Newspaper</button><button type="button" data-l="midnight">Midnight</button></div>
 <div class="bars" id="bars" aria-hidden="true"></div>
 <main class="track" id="track" tabindex="0"></main>
 <nav class="nav">
@@ -256,9 +267,9 @@ const fitBig=()=>{for(const el of document.querySelectorAll('.big')){el.style.fo
  if(el.dataset.to)el.innerHTML=keep}};
 const roFit=new ResizeObserver(()=>fitBig());roFit.observe(track);
 if(document.fonts){document.fonts.ready.then(fitBig);document.fonts.addEventListener('loadingdone',fitBig)}
-const LOOKS=['kvittering','blueprint','riso','avis'];
+const LOOKS=['kvittering','blueprint','riso','avis','midnight'];
 const setLook=(l,save)=>{if(!LOOKS.includes(l))l=LOOKS.includes(D.look)?D.look:'kvittering';document.documentElement.dataset.look=l;
- for(const b of document.querySelectorAll('#looks button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+ for(const b of document.querySelectorAll('#looks button')){b.setAttribute('aria-pressed',String(b.dataset.l===l));if(b.dataset.l===l){const r=b.parentElement;r.scrollLeft=Math.max(0,b.offsetLeft-r.offsetLeft-16)}}
  requestAnimationFrame(()=>{fitBig();if(document.fonts)document.fonts.ready.then(fitBig)});
  if(save){try{localStorage.setItem('wrapped-look',l)}catch(e){}history.replaceState(null,'','#'+l)}};
 $('looks').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)setLook(b.dataset.l,true)});

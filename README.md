@@ -7,7 +7,7 @@ Gemini, Antigravity, Codex) and your GitHub commits into an animated, Wrapped-st
 You get a private web page, a LinkedIn carousel PDF and an MP4 video. Every number is counted by a
 script from your own data, and no prompt text ever leaves your computer.
 
-![Four cards in the four looks: receipt, blueprint, riso and newspaper](docs/looks.png)
+![One card in each of the five looks: midnight, receipt, blueprint, riso and newspaper](docs/looks.png)
 
 <p align="center"><img src="docs/demo.gif" width="300" alt="Animated demo: numbers count up, bars grow, a receipt prints"></p>
 
@@ -18,7 +18,8 @@ script from your own data, and no prompt text ever leaves your computer.
 - **A swipe story** of 9 to 14 cards. Each card has one big number and one chart: commits per month,
   the share written by agents, lines of code, tokens, your busiest hour on a 24-hour clock, your build
   day, your stack, the skills you built, a lesson, and a receipt with your persona ("The Evening Builder").
-- **Four looks**, switchable in the page: *Receipt*, *Blueprint*, *Riso* and *Newspaper*.
+- **Five looks**, switchable in the page: *Receipt*, *Blueprint*, *Riso*, *Newspaper* and *Midnight*, the
+  near-black "Midnight Kinetic" look of [zpolonius.dk](https://zpolonius.dk) with its blue-violet gradient.
 - **Animations**: numbers count up, bars grow, dots pop, the receipt prints with confetti. The story
   autoplays like a social story, pauses on tap, and turns static for people who prefer reduced motion.
 - **A LinkedIn carousel**: 1080×1350 PDF per look, ready to upload as a document post.

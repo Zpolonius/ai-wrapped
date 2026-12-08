@@ -27,7 +27,7 @@ one big number with one picture, and the last card is the receipt with a persona
 3. **Write the data file.** Copy `assets/example-data.json`, keep its structure, and fill it in the
    person's language and number locale. `references/card-catalog.md` lists every card type and field.
    Pick 9-12 cards from what the data actually shows - the finding, not the topic, is the title.
-   A good spine: cover, volume over the year (bars), share done by agents (dots), lines of code
+   A good spine: cover, volume over the year (bars; say what the peak is, e.g. "most in March and October", not a slogan like "March was the year"), share done by agents (dots), lines of code
    (bars per month), output tokens with a pages-written comparison, time of day
    (clock), weekday or projects (rows), stack (rows), an effect they told you about (duo),
    skills they built (stamps), a lesson (weeks + quote), receipt with a persona drawn from the
@@ -59,9 +59,11 @@ three groups: agent-signed, agent-written but committed by the person, written b
 ## The looks
 
 `kvittering` (receipt: lime, coral, ink), `blueprint` (blue drawing grid, mono type), `riso`
-(pink, blue, yellow with halftone), `avis` (newspaper: black, white, red, serif). The viewer
-switches at the top; the choice is remembered and can be linked with `#riso` etc. Every card
-uses tone `A`-`D`, so a card looks right in all four looks without per-look work.
+(pink, blue, yellow with halftone), `avis` (newspaper: black, white, red, serif) and `midnight`
+(the Midnight Kinetic design of zpolonius.dk: near-black, Inter, blue and green marks, a blue-violet gradient
+card and a folded-paper card). The viewer switches at the top; the choice is remembered and can be
+linked with `#midnight` etc. Every card uses tone `A`-`D`, so a card looks right in every look
+without per-look work. Set `look` in the data for the default.
 
 ## Requirements
 

@@ -10,7 +10,7 @@ The page is `assets/template.html` filled with one JSON file by `scripts/build_p
 | `lang` | HTML language code, e.g. `da`, `en` |
 | `locale` | Number formatting, e.g. `da-DK` (1.014) or `en-GB` (1,014) |
 | `title` | Tab title, 2-4 words |
-| `look` | Default look: `kvittering` (receipt), `blueprint`, `riso`, `avis` (newspaper) |
+| `look` | Default look: `kvittering` (receipt), `blueprint`, `riso`, `avis` (newspaper), `midnight` (Midnight Kinetic, from zpolonius.dk) |
 | `seconds` | Autoplay time per card (default 7) |
 | `ui` | Button labels and look names in the person's language |
 | `cards` | The story, in order. Start with `cover`, end with `receipt` |
