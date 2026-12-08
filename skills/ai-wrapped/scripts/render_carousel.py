@@ -37,7 +37,7 @@ def main():
                 pg.evaluate(f"(()=>{{const t=document.getElementById('track'),c=document.querySelectorAll('.card');t.scrollLeft=c[{i}].offsetLeft;c.forEach(x=>x.classList.add('on'))}})()")
                 # count-ups run on animation frames; wait, then pin the final numbers
                 pg.wait_for_timeout(1700)
-                pg.evaluate(f"document.querySelectorAll('.card')[{i}].querySelectorAll('[data-to]').forEach(e=>e.textContent=(e.dataset.pre||'')+Number(e.dataset.to).toLocaleString(JSON.parse(document.getElementById('wrapped-data').textContent).locale||document.documentElement.lang)+(e.dataset.suf||''))")
+                pg.evaluate(f"document.querySelectorAll('.card')[{i}].querySelectorAll('[data-to]').forEach(e=>e.textContent=(e.dataset.pre||'')+Number(e.dataset.to).toLocaleString(((()=>{{try{{return JSON.parse(document.getElementById('wrapped-data').textContent).locale}}catch(e){{return ''}}}})()||document.documentElement.lang))+(e.dataset.suf||''))")
                 pg.wait_for_timeout(100)
                 if card_overflows(pg, i): over.append(i + 1)
                 f = os.path.join(d, f"slide-{i+1:02d}.png"); pg.screenshot(path=f); files.append(f)

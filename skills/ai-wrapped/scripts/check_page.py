@@ -31,7 +31,7 @@ def main():
             pg.wait_for_timeout(400)
             n = pg.evaluate("document.querySelectorAll('.card').length")
             if name == "phone":
-                pg.wait_for_timeout(int(pg.evaluate("(JSON.parse(document.getElementById('wrapped-data').textContent).seconds||7)")*1000) + 900)
+                pg.wait_for_timeout(int(pg.evaluate("((()=>{try{return JSON.parse(document.getElementById('wrapped-data').textContent).seconds}catch(e){return 0}})()||7)")*1000) + 900)
                 if pg.evaluate("document.getElementById('pos').textContent").split("/")[0].strip() != "2":
                     problems.append("autoplay did not move to card 2")
                 pg.click("#pp")
@@ -53,7 +53,7 @@ def main():
                         problems.append(f"{name}/{look}: card {i+1} text wider than its box: {wide}")
                     f = os.path.join(a.shots, f"{name}-{look}-{i+1:02d}.jpg")
                     pg.screenshot(path=f, type="jpeg", quality=80); shots.append(f)
-            bad = pg.evaluate("[...document.querySelectorAll('[data-to]')].filter(e=>{const t=(e.dataset.pre||'')+Number(e.dataset.to).toLocaleString(JSON.parse(document.getElementById('wrapped-data').textContent).locale||document.documentElement.lang)+(e.dataset.suf||'');return e.textContent!==t}).map(e=>e.textContent)")
+            bad = pg.evaluate("[...document.querySelectorAll('[data-to]')].filter(e=>{const t=(e.dataset.pre||'')+Number(e.dataset.to).toLocaleString(((()=>{try{return JSON.parse(document.getElementById('wrapped-data').textContent).locale}catch(e){return ''}})()||document.documentElement.lang))+(e.dataset.suf||'');return e.textContent!==t}).map(e=>e.textContent)")
             if bad:
                 problems.append(f"{name}: count-ups did not land: {bad}")
             if pg.evaluate("document.documentElement.scrollWidth>innerWidth"):
