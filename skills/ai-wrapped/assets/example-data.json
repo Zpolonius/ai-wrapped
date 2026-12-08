@@ -1,0 +1,367 @@
+{
+ "lang": "en",
+ "locale": "en-GB",
+ "title": "AI Wrapped 2026",
+ "look": "kvittering",
+ "seconds": 7,
+ "ui": {
+  "next": "Next",
+  "prev": "Back",
+  "again": "Again",
+  "pause": "Pause",
+  "play": "Play",
+  "looks": "Choose look",
+  "cards": "Cards in the story",
+  "lookNames": {
+   "kvittering": "Receipt",
+   "blueprint": "Blueprint",
+   "riso": "Riso",
+   "avis": "Newspaper"
+  }
+ },
+ "cards": [
+  {
+   "type": "cover",
+   "tone": "A",
+   "label": "Order #2026",
+   "tag": "Alex Morgan",
+   "title": "My year with AI as a colleague",
+   "text": "Every card is a line in the basket. The story plays by itself. Tap a card to pause, or swipe and use the arrow keys.",
+   "itemsLabel": "Receipt with the year's biggest items",
+   "items": [
+    [
+     "Commits in 9 repos",
+     742
+    ],
+    [
+     "Written by AI agents",
+     "about 95 %"
+    ],
+    [
+     "Own skills built",
+     6
+    ],
+    [
+     "Busiest hour",
+     "9 pm"
+    ],
+    [
+     "Total",
+     "One year"
+    ]
+   ],
+   "src": "Sources: GitHub, chats with Claude and my weekly notes"
+  },
+  {
+   "type": "bars",
+   "tone": "C",
+   "label": "Line 1",
+   "tag": "Code",
+   "big": "742",
+   "count": 742,
+   "title": "commits. March and October were the year",
+   "text": "Summer was quiet: 18 commits in July.",
+   "values": [
+    61,
+    58,
+    104,
+    77,
+    52,
+    40,
+    18,
+    25,
+    66,
+    112,
+    92,
+    37
+   ],
+   "labels": [
+    "j",
+    "f",
+    "m",
+    "a",
+    "m",
+    "j",
+    "j",
+    "a",
+    "s",
+    "o",
+    "n",
+    "d"
+   ],
+   "lowBelow": 45,
+   "labelAbove": 100,
+   "alt": "Commits per month, highest in March and October",
+   "src": "Source: 9 GitHub repos, 1 January to 7 December"
+  },
+  {
+   "type": "dots",
+   "tone": "B",
+   "label": "Line 2",
+   "tag": "Colleagues",
+   "title": "of my commits were written by an AI agent",
+   "total": 742,
+   "groups": [
+    {
+     "n": 211,
+     "label": "Agent-signed"
+    },
+    {
+     "n": 494,
+     "label": "Agent-written, committed by me"
+    }
+   ],
+   "restLabel": "Me, about",
+   "alt": "742 dots: 705 written by agents, 211 of them signed by the agent, and 37 written by me",
+   "src": "My own estimate: I wrote about 5 % myself. Agents signed 211 commits; I committed the rest for them.",
+   "count": 95,
+   "suf": " %",
+   "big": "95 %"
+  },
+  {
+   "type": "clock",
+   "tone": "C",
+   "label": "Line 3",
+   "tag": "The day",
+   "big": "9 pm",
+   "count": 9,
+   "suf": " pm",
+   "title": "You are an evening builder",
+   "text": "39 % of all commits came after 6 pm.",
+   "hours": {
+    "7": 12,
+    "8": 30,
+    "9": 55,
+    "10": 48,
+    "11": 33,
+    "12": 20,
+    "13": 41,
+    "14": 52,
+    "15": 37,
+    "16": 30,
+    "17": 18,
+    "18": 44,
+    "19": 62,
+    "20": 70,
+    "21": 81,
+    "22": 45,
+    "23": 14
+   },
+   "highlightFrom": 18,
+   "centerLabel": "the day",
+   "alt": "24-hour clock, most commits between 7 and 10 pm",
+   "src": "Commits per hour, local time"
+  },
+  {
+   "type": "rows",
+   "tone": "A",
+   "label": "Line 4",
+   "tag": "The week",
+   "big": "Tuesday",
+   "title": "is your build day",
+   "rows": [
+    [
+     "Monday",
+     118
+    ],
+    [
+     "Tuesday",
+     151
+    ],
+    [
+     "Wednesday",
+     132
+    ],
+    [
+     "Thursday",
+     120
+    ],
+    [
+     "Friday",
+     98
+    ],
+    [
+     "Saturday",
+     48
+    ],
+    [
+     "Sunday",
+     75
+    ]
+   ],
+   "highlight": 1,
+   "labelWidth": 5.6,
+   "text2": "Record: 29 commits on Tuesday 3 March. Longest streak: 8 days.",
+   "src": "88 active days with at least one commit"
+  },
+  {
+   "type": "rows",
+   "tone": "C",
+   "label": "Line 5",
+   "tag": "The stack",
+   "big": "3",
+   "count": 3,
+   "title": "languages carried the year",
+   "rows": [
+    [
+     "TypeScript",
+     820
+    ],
+    [
+     "Python",
+     410
+    ],
+    [
+     "Swift",
+     260
+    ],
+    [
+     "CSS",
+     140
+    ]
+   ],
+   "highlight": 2,
+   "labelWidth": 6.5,
+   "accent": true,
+   "src": "Changed files per file type"
+  },
+  {
+   "type": "duo",
+   "tone": "D",
+   "label": "Line 6",
+   "tag": "The effect",
+   "big": "4×",
+   "count": 4,
+   "suf": "×",
+   "title": "faster weekly report with my own tool",
+   "before": {
+    "label": "Before: by hand",
+    "value": "about 2 hours",
+    "amount": 120
+   },
+   "after": {
+    "label": "Now: the generator",
+    "value": "about 30 min",
+    "amount": 30
+   },
+   "text2": "Built with agents in two evenings.",
+   "src": "My own time estimates"
+  },
+  {
+   "type": "stamps",
+   "tone": "A",
+   "label": "Line 7",
+   "tag": "The toolbox",
+   "big": "6",
+   "count": 6,
+   "title": "own skills. Automating myself",
+   "items": [
+    "weekly-report",
+    "commit-messages",
+    "meeting-notes",
+    "release-notes",
+    "data-cleanup",
+    "slide-check"
+   ],
+   "top": 1,
+   "text2": "Most used: weekly-report.",
+   "src": "Source: my skill list"
+  },
+  {
+   "type": "weeks",
+   "tone": "C",
+   "label": "Line 8",
+   "tag": "The lesson",
+   "big": "12",
+   "count": 12,
+   "title": "weeks of experiments",
+   "cells": [
+    {
+     "label": "Week 1",
+     "ok": false
+    },
+    {
+     "label": "Week 2",
+     "ok": true
+    },
+    {
+     "label": "Week 3",
+     "ok": false
+    },
+    {
+     "label": "Week 4",
+     "ok": true
+    },
+    {
+     "label": "Week 5",
+     "ok": true
+    },
+    {
+     "label": "Week 6",
+     "ok": false
+    },
+    {
+     "label": "Week 7",
+     "ok": true
+    },
+    {
+     "label": "Week 8",
+     "ok": false
+    },
+    {
+     "label": "Week 9",
+     "ok": true
+    },
+    {
+     "label": "Week 10",
+     "ok": true
+    },
+    {
+     "label": "Week 11",
+     "ok": false
+    },
+    {
+     "label": "Week 12",
+     "ok": true
+    }
+   ],
+   "caption": "Highlighted: an experiment that worked.",
+   "quote": "What isn't built in falls away.",
+   "alt": "12 weeks, 7 experiments worked",
+   "src": "Source: my weekly notes"
+  },
+  {
+   "type": "receipt",
+   "tone": "B",
+   "label": "Receipt",
+   "tag": "Order #2026",
+   "title": "Your persona: The Evening Builder",
+   "text": "Advisor by day, builds with a team of agents by night.",
+   "rows": [
+    [
+     "Commits",
+     742
+    ],
+    [
+     "Written by AI agents",
+     "about 95 %"
+    ],
+    [
+     "Active coding days",
+     88
+    ],
+    [
+     "Longest streak",
+     "8 days"
+    ],
+    [
+     "Own skills",
+     6
+    ]
+   ],
+   "totalLabel": "Total",
+   "totalValue": "A good year",
+   "src": "Delivery: 2027. Free shipping."
+  }
+ ]
+}

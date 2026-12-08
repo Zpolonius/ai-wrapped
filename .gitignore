@@ -1,0 +1,18 @@
+# Your own data and outputs - never commit these
+ai-usage-*.json
+git.json
+data.json
+out/
+qa/
+*.mp4
+*.work/
+Takeout/
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
