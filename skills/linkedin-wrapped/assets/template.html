@@ -163,6 +163,18 @@ p{margin:0;max-width:44ch}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;opacity:0}
 .card.on .confetti i{animation:fall 2.6s cubic-bezier(.3,.6,.5,1) forwards}
+/* reveal: a teaser shakes, then the answer pops in with confetti */
+.big.reveal{position:relative}.rv-q{position:absolute;left:0;top:0}.rv-a{display:inline-block;opacity:0;transform:scale(.5);transform-origin:left center}
+:root[data-look=midnight] .tA .big.reveal{background:none;color:inherit}
+:root[data-look=midnight] .tA .big.reveal>span{background:linear-gradient(135deg,#418FFF,#9b51e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card.on .rv-q{animation:rvq 2.7s ease-in-out forwards;transform-origin:30% 60%}
+.card.on .rv-a{animation:rva .7s 2.6s cubic-bezier(.3,1.6,.5,1) forwards}
+.rv .rows,.rv .cap{filter:blur(9px)}
+.card.on.rv .rows,.card.on.rv .cap{animation:unblur .6s 2.7s forwards}
+@keyframes rvq{0%,30%{transform:none}36%{transform:translateX(-8px) rotate(-6deg)}42%{transform:translateX(8px) rotate(6deg)}48%{transform:translateX(-10px) rotate(-8deg)}54%{transform:translateX(10px) rotate(8deg)}60%{transform:translateX(-12px) rotate(-10deg)}66%{transform:translateX(12px) rotate(10deg)}72%{transform:translateX(-14px) rotate(-12deg)}78%{transform:translateX(14px) rotate(12deg)}84%{transform:translateX(-6px) rotate(-4deg) scale(1.1)}92%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes rva{to{opacity:1;transform:none}}
+@keyframes unblur{to{filter:none}}
+@media (prefers-reduced-motion:reduce){.rv-q{visibility:hidden}.rv-a{opacity:1;transform:none}.rv .rows,.rv .cap{filter:none}}
 @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(var(--r))}}
 .empty{padding:24px;font-size:16px}
 </style>
@@ -195,6 +207,7 @@ const TONES=['A','B','C','D'];
 const big=c=>{if(c.big==null)return'';const parts=Array.isArray(c.big)?c.big:[{t:c.big}];
  const inner=parts.map(p=>p.small?`<small>${esc(p.t)}</small>`:esc(p.t)).join('');
  const cnt=typeof c.count==='number'?` data-to="${c.count}" data-pre="${esc(c.pre||'')}" data-suf="${esc(c.suf||'')}"`:'';
+ if(c.reveal)return `<div class="big reveal"><span class="rv-q">${esc(c.teaser||'?')}</span><span class="rv-a">${inner}</span></div>`;
  return `<div class="big"${cnt}>${inner}</div>`};
 const rowsHtml=(rows,hi,lw,color)=>{const m=Math.max(1,...rows.map(r=>num(r[1])));
  return `<div class="rows"${color?' style="--rowc:var(--hl);color:var(--fg)"':''}>`+rows.map(([k,v],i)=>`<div class="r ${i<hi?'hi':''}"><span style="min-width:${num(lw)?Math.min(num(lw),8)*.6:0}em">${esc(k)}</span><i style="width:${num(v)/m*100}%"></i><span>${fmtv(v)}</span></div>`).join('')+'</div>'};
@@ -215,7 +228,7 @@ const pic={
 };
 const cards=(Array.isArray(D.cards)?D.cards:[]).filter(c=>c&&pic[c.type]);
 $('track').innerHTML=cards.length?cards.map((c,i)=>{const tone=TONES.includes(c.tone)?c.tone:TONES[i%4];
- return `<section class="card t${tone}" aria-label="${esc(c.title||c.label||'')}">`+(c.type==='receipt'&&c.confetti!==false?'<div class="confetti" aria-hidden="true"></div>':'')+
+ return `<section class="card t${tone}${c.reveal?' rv':''}" aria-label="${esc(c.title||c.label||'')}">`+((c.type==='receipt'||c.reveal)&&c.confetti!==false?'<div class="confetti" aria-hidden="true"></div>':'')+
  `<div class="line"><span>${esc(c.label)}</span><span>${esc(c.tag)}</span></div>`+big(c)+
  (c.title?(c.type==='cover'?`<h1>${esc(c.title)}</h1>`:`<h2>${esc(c.title)}</h2>`):'')+(c.text?`<p>${esc(c.text)}</p>`:'')+
  pic[c.type](c)+(c.quote?`<div class="quote">${esc(c.quote)}</div>`:'')+(c.text2?`<p>${esc(c.text2)}</p>`:'')+(c.src?`<div class="src">${esc(c.src)}</div>`:'')+'</section>'}).join(''):`<section class="card tA on"><p class="empty">No cards in the data.</p></section>`;
@@ -239,7 +252,7 @@ const DUR=num(D.seconds)*1000||7000;
 $('bars').innerHTML=secs.map(()=>'<i><b></b></i>').join('');
 const bars=[...document.querySelectorAll('#bars b')];
 const COLS=['var(--A-bg)','var(--slip)','var(--C-bg)','var(--acc)'];
-for(const cf of document.querySelectorAll('.confetti'))cf.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;background:${COLS[i%4]};--r:${(i%2?1:-1)*(200+i*23)}deg;animation-delay:${(i%9)*90}ms"></i>`).join('');
+for(const cf of document.querySelectorAll('.confetti')){const d0=cf.closest('.rv')?2700:0;cf.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;background:${COLS[i%4]};--r:${(i%2?1:-1)*(200+i*23)}deg;animation-delay:${d0+(i%9)*90}ms"></i>`).join('')}
 const stag=(sel,step)=>{for(const c of secs){const els=c.querySelectorAll(sel),st=Math.min(step,1.4/Math.max(1,els.length));els.forEach((el,i)=>{el.style.transitionDelay=el.style.animationDelay=`${.35+i*st}s`})}};
 stag('.rows .r i',.07);stag('.stamps span',.06);stag('.weeks i',.06);stag('.months div',.05);
 for(const c of secs)c.querySelectorAll('.dots i.c,.dots i.g').forEach((el,i)=>el.style.animationDelay=`${.4+i*Math.min(.004,1.2/Math.max(1,i))}s`);
