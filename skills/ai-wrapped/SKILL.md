@@ -1,6 +1,6 @@
 ---
 name: ai-wrapped
-description: Build a Spotify/Shopify-Wrapped-style year-in-review of someone's own AI use - Claude, Claude Code, Gemini, Antigravity, Codex, GitHub commits, lines of code and tokens - as an animated swipe story with four looks, plus a LinkedIn carousel PDF and an MP4 video. Use whenever someone asks for an "AI wrapped", "year in review" or "årsopsummering" of how they used AI or coding agents, wants stats on their Claude or Gemini use, token usage or lines of code written with agents, or wants to post their AI year on LinkedIn, even if they don't say "wrapped".
+description: Build a Spotify/Shopify-Wrapped-style year-in-review of someone's own AI use - Claude, Claude Code, Gemini, Antigravity, Codex, GitHub commits, lines of code and tokens - as an animated swipe story with five looks, plus a LinkedIn carousel PDF and an MP4 video. Use whenever someone asks for an "AI wrapped", "year in review" or "årsopsummering" of how they used AI or coding agents, wants stats on their Claude or Gemini use, token usage or lines of code written with agents, or wants to post their AI year on LinkedIn, even if they don't say "wrapped".
 ---
 
 # AI Wrapped

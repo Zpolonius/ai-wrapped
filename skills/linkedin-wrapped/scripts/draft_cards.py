@@ -22,7 +22,8 @@ T = {
         "wd_title": "er din opslagsdag", "week_tag": "Ugen", "week": "Uge", "top_title": "opslag nåede længst", "top_tag": "Topopslag", "top_src": "Visninger pr. opslag fra Analytics",
         "tags_title": "hashtags bar året", "tags_tag": "Emnerne", "tags_text2": "Mest brugt: #{t}.",
         "give_title": "gange gav du andre et skulderklap", "give_tag": "Fællesskabet", "comments": "Kommentarer", "posts_l": "Opslag", "reactions": "Reaktioner",
-        "give_src": "Reaktioner og kommentarer du gav på andres opslag",
+        "give_src": "Reaktioner og kommentarer du gav på andres opslag", "per10": "1 prik = 10.",
+        "fan_tag": "Top-heppe", "fan_title": "er din top-heppe-partner", "fan_text2": "Antal af dine kommentarer, der nævner personen.", "fan_src": "{k} af dine {n} kommentarer nævner en forbindelse ved navn",
         "net_title": "nye forbindelser i år", "net_tag": "Netværket", "net_text2": "Du har {n} forbindelser i alt.",
         "weeks_title": "uger med mindst ét opslag", "weeks_tag": "Rytmen", "weeks_cap": "Fremhævet: en uge med opslag. Længste stime: {n} uger i træk.",
         "rec_tag": "Kvittering", "persona": "Din persona: {p}", "rec_total": "Et godt år", "rec_src": "Levering: næste år. Fri fragt.",
@@ -41,7 +42,8 @@ T = {
         "wd_title": "is your posting day", "week_tag": "The week", "week": "Week", "top_title": "posts went furthest", "top_tag": "Top posts", "top_src": "Impressions per post from Analytics",
         "tags_title": "hashtags carried the year", "tags_tag": "The topics", "tags_text2": "Most used: #{t}.",
         "give_title": "times you cheered others on", "give_tag": "Community", "comments": "Comments", "posts_l": "Posts", "reactions": "Reactions",
-        "give_src": "Reactions and comments you gave on other people's posts",
+        "give_src": "Reactions and comments you gave on other people's posts", "per10": "1 dot = 10.",
+        "fan_tag": "Top fan", "fan_title": "is your top cheer partner", "fan_text2": "How many of your comments name them.", "fan_src": "{k} of your {n} comments name a connection",
         "net_title": "new connections this year", "net_tag": "The network", "net_text2": "You have {n} connections in total.",
         "weeks_title": "weeks with at least one post", "weeks_tag": "The rhythm", "weeks_cap": "Highlighted: a week with a post. Longest streak: {n} weeks.",
         "rec_tag": "Receipt", "persona": "Your persona: {p}", "rec_total": "A good year", "rec_src": "Delivery: next year. Free shipping.",
@@ -108,12 +110,21 @@ def main():
                       "title": L["tags_title"], "items": ["#" + t for t in tags], "top": 1, "text2": L["tags_text2"].format(t=tags[0]), "src": L["src_arch"]})
     if G and (G["reactions"] or G["comments"]):
         tot = G["reactions"] + G["comments"]
-        cards.append({"type": "dots", "tone": "B", "label": line(), "tag": L["give_tag"], "big": f"{tot}", "count": tot, "title": L["give_title"],
-                      "total": tot, "groups": [{"n": G["comments"], "label": L["comments"]}], "restLabel": L["reactions"], "alt": L["give_src"], "src": L["give_src"]})
+        per = 10 if tot > 1500 else 1  # above ~1500 single dots get too small
+        cards.append({"type": "dots", "tone": "A", "label": line(), "tag": L["give_tag"], "big": f"{tot}", "count": tot, "title": L["give_title"],
+                      "total": round(G["reactions"] / per) + round(G["comments"] / per),
+                      "groups": [{"n": round(G["reactions"] / per), "show": G["reactions"], "label": L["reactions"]},
+                                 {"n": round(G["comments"] / per), "show": G["comments"], "label": L["comments"]}],
+                      **({"text2": L["per10"]} if per > 1 else {}), "alt": L["give_src"], "src": L["give_src"]})
+    if G and G.get("top_named"):
+        top = G["top_named"]
+        cards.append({"type": "rows", "tone": "A", "label": line(), "tag": L["fan_tag"], "big": top[0][0], "reveal": True, "teaser": "?",
+                      "title": L["fan_title"], "rows": [[n, k] for n, k in top], "highlight": 1, "text2": L["fan_text2"],
+                      "src": L["fan_src"].format(k=G["comments_naming_someone"], n=G["comments"])})
     if N and N.get("new_connections"):
         v = [N["new_by_month"][str(m)] for m in range(1, 13)]
         cards.append({"type": "bars", "tone": "C", "label": line(), "tag": L["net_tag"], "big": f"{N['new_connections']}", "count": N["new_connections"],
-                      "title": L["net_title"], "values": v, "labels": L["months"], "lowBelow": max(v) * .4, "labelAbove": max(v),
+                      "title": L["net_title"], "values": v, "labels": L["months"], "lowBelow": 0, "labelAbove": max(v),
                       "text2": L["net_text2"].format(n=f"{N['connections_total']:,}".replace(",", "." if a.lang == "da" else ",")), "alt": L["net_title"], "src": L["src_arch"]})
     if P and P["count"]:
         wk = P["weeks_with_post"]; posted = set(P.get("iso_weeks_posted", []))
