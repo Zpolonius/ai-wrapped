@@ -171,7 +171,8 @@ p{margin:0;max-width:44ch}
 .card.on .rv-a{animation:rva .7s 2.6s cubic-bezier(.3,1.6,.5,1) forwards}
 .rv .rows,.rv .cap{filter:blur(9px)}
 .card.on.rv .rows,.card.on.rv .cap{animation:unblur .6s 2.7s forwards}
-@keyframes rvq{0%,30%{transform:none}36%{transform:translateX(-8px) rotate(-6deg)}42%{transform:translateX(8px) rotate(6deg)}48%{transform:translateX(-10px) rotate(-8deg)}54%{transform:translateX(10px) rotate(8deg)}60%{transform:translateX(-12px) rotate(-10deg)}66%{transform:translateX(12px) rotate(10deg)}72%{transform:translateX(-14px) rotate(-12deg)}78%{transform:translateX(14px) rotate(12deg)}84%{transform:translateX(-6px) rotate(-4deg) scale(1.1)}92%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes rvq{0%,30%{transform:none}36%{transform:translateX(-8px) rotate(-6deg)}42%{transform:translateX(8px) rotate(6deg)}48%{transform:translateX(-10px) rotate(-8deg)}54%{transform:translateX(10px) rotate(8deg)}60%{transform:translateX(-12px) rotate(-10deg)}66%{transform:translateX(12px) rotate(10deg)}72%{transform:translateX(-14px) rotate(-12deg)}78%{transform:translateX(14px) rotate(12deg)}84%{transform:translateX(-6px) rotate(-4deg) scale(1.1)}92%{opacity:1;transform:scale(1.25)}100%{opacity:0;visibility:hidden;transform:scale(.4)}}
+.big.fit .rv-a{transform:none!important;animation:none!important}
 @keyframes rva{to{opacity:1;transform:none}}
 @keyframes unblur{to{filter:none}}
 @media (prefers-reduced-motion:reduce){.rv-q{visibility:hidden}.rv-a{opacity:1;transform:none}.rv .rows,.rv .cap{filter:none}}
@@ -277,10 +278,10 @@ track.addEventListener('pointerdown',()=>{if(!paused)setPause(true)});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(Math.min(cur+1,N-1))}if(e.key==='ArrowLeft'){e.preventDefault();go(Math.max(cur-1,0))}if(e.key===' '&&e.target===document.body){e.preventDefault();setPause(!paused)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused)setPause(true)});
 // Shrink a big word or number until it fits its card (wide display faces differ per look).
-const fitBig=()=>{for(const el of document.querySelectorAll('.big')){el.style.fontSize='';const keep=el.innerHTML;
+const fitBig=()=>{for(const el of document.querySelectorAll('.big')){el.style.fontSize='';el.classList.add('fit');const keep=el.innerHTML;
  if(el.dataset.to)el.textContent=(el.dataset.pre||'')+fmt(+el.dataset.to)+(el.dataset.suf||'');
  let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&fs>28){fs-=3;el.style.fontSize=fs+'px'}
- if(el.dataset.to)el.innerHTML=keep}};
+ if(el.dataset.to)el.innerHTML=keep;if(el.classList.contains('reveal'))el.style.fontSize=(fs*.93)+'px';el.classList.remove('fit')}};
 const roFit=new ResizeObserver(()=>fitBig());roFit.observe(track);
 if(document.fonts){document.fonts.ready.then(fitBig);document.fonts.addEventListener('loadingdone',fitBig)}
 const LOOKS=['kvittering','blueprint','riso','avis','midnight'];
