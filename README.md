@@ -104,6 +104,26 @@ python3 render_video.py out/index.html --out out/wrapped.mp4 --format feed
 Requirements: Python 3 with Playwright (Chromium) and Pillow, Node.js, git, and ffmpeg for video. The
 render scripts install the fonts from npm on first use.
 
+## LinkedIn Wrapped
+
+The repo also holds a second skill, **linkedin-wrapped**, built on the same story engine and looks. It turns
+your LinkedIn year into a story: posts per month, your best posting hour and weekday, the hashtags you
+used most, the reactions and comments you gave, new connections, your weekly posting streak, and a receipt
+with your persona. With the Analytics export it adds impressions and your posts that went furthest.
+
+Install it the same way: download [`dist/linkedin-wrapped.zip`](dist/linkedin-wrapped.zip) and upload it in
+Claude, or copy `skills/linkedin-wrapped` into `~/.claude/skills/`. Then ask:
+
+> Make my LinkedIn wrapped for 2026
+
+**It only uses LinkedIn's official exports, never a browser.** LinkedIn's User Agreement forbids bots and
+scrapers, and the account at risk is your own. The skill asks you for two exports:
+
+- **Data archive:** Settings & Privacy > Data privacy > Get a copy of your data. It arrives by email.
+- **Analytics export (optional):** Analytics > Content, last 365 days, Export.
+
+The script never reads your messages, and the text of the comments you wrote is not copied into the output.
+
 ## Repository layout
 
 ```
@@ -113,7 +133,9 @@ skills/ai-wrapped/
 ├── assets/example-data.json  sample data for a made-up person
 ├── scripts/                  counting, building, QA, carousel and video
 └── references/               data sources, card catalog, tokens and lines, privacy
-dist/ai-wrapped.zip           the same folder, zipped for upload in Claude
+skills/linkedin-wrapped/      the LinkedIn version: same engine, counts LinkedIn's exports
+dist/ai-wrapped.zip           the AI skill, zipped for upload in Claude
+dist/linkedin-wrapped.zip     the LinkedIn skill, zipped for upload in Claude
 ```
 
 ## Credits
