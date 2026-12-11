@@ -187,8 +187,19 @@ def main():
         cy = [c for c in comments if (parse_dt(c.get("Date"), tz) or datetime.datetime(1, 1, 1)).year == Y]
         ry = [r for r in reactions if (parse_dt(r.get("Date"), tz) or datetime.datetime(1, 1, 1)).year == Y]
         cm = collections.Counter(parse_dt(c["Date"], tz).month for c in cy)
+        # Top fan: connections named at the start of (or early in) the person's own comments.
+        # Only names and counts leave this script, never the comment text.
+        full = sorted({f"{(c.get('First Name') or '').strip()} {(c.get('Last Name') or '').strip()}" for c in conns
+                       if (c.get("First Name") or "").strip() and (c.get("Last Name") or "").strip()}, key=len, reverse=True)
+        named = collections.Counter(); naming = 0
+        for c in cy:
+            msg = (c.get("Message") or "")[:160]
+            for n in full:
+                if msg.startswith(n) or (" " + n) in msg:
+                    named[n] += 1; naming += 1; break
         res["given"] = {"comments": len(cy), "comments_by_month": {str(m): cm[m] for m in range(1, 13)},
-                        "reactions": len(ry), "reactions_by_type": dict(collections.Counter((r.get("Type") or "").upper() for r in ry).most_common())}
+                        "reactions": len(ry), "reactions_by_type": dict(collections.Counter((r.get("Type") or "").upper() for r in ry).most_common()),
+                        "comments_naming_someone": naming, "top_named": [[n, k] for n, k in named.most_common(5)]}
         ny = []
         for c in conns:
             d = parse_dt(c.get("Connected On"), tz)

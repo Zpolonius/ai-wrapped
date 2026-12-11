@@ -1,6 +1,6 @@
 ---
 name: linkedin-wrapped
-description: Build a Spotify/Shopify-Wrapped-style year-in-review of someone's own LinkedIn year - posts, impressions, best posting hour and weekday, top posts, hashtags, followers, comments and reactions given, new connections - as an animated swipe story with four looks, plus a LinkedIn carousel PDF and an MP4 video, from LinkedIn's official exports. Use whenever someone asks for a "LinkedIn wrapped", a LinkedIn year in review or "årsopsummering", stats on their own LinkedIn posts or profile, or wants to post a recap of their LinkedIn year, even if they don't say "wrapped".
+description: Build a Spotify/Shopify-Wrapped-style year-in-review of someone's own LinkedIn year - posts, impressions, best posting hour and weekday, top posts, hashtags, followers, comments and reactions given, new connections, top fan - as an animated swipe story with five looks, plus a LinkedIn carousel PDF and an MP4 video, from LinkedIn's official exports. Use whenever someone asks for a "LinkedIn wrapped", a LinkedIn year in review or "årsopsummering", stats on their own LinkedIn posts or profile, or wants to post a recap of their LinkedIn year, even if they don't say "wrapped".
 ---
 
 # LinkedIn Wrapped
@@ -52,6 +52,18 @@ professional account is what's at risk. So:
 7. **Exports on request:** `scripts/render_carousel.py` (LinkedIn document post, 1080x1350 PDF) and
    `scripts/render_video.py` (MP4, feed 4:5 or story 9:16; probe a few frames first with `--probe`).
    Use `--overrides` to swap "tap to pause" on the cover for a plain intro in exports.
+
+## The top-fan card
+
+`draft_cards.py` adds a surprise card when the person's comments name people in their network: the
+connection they named most is hidden behind a shaking "?" and revealed with confetti (`"reveal": true`),
+with the top 5 underneath. It counts connections whose full name opens (or appears early in) a comment,
+so it measures who the person cheers on most, not who cheers on them. LinkedIn exports nothing about
+who reacted to or commented on the person's own posts, so that direction can't be counted; say so if
+asked, and don't offer to read it through a browser.
+
+These are real names in what may become a public post. Ask before publishing them, and suggest the
+person gives the people named a heads-up.
 
 ## Reading the numbers right
 

@@ -19,3 +19,9 @@ Never collect or show:
 Say plainly on the cards:
 - Comments and reactions are what the person gave, not what they received.
 - Impressions cover only the period exported from Analytics.
+
+## Names on the top-fan card
+
+The top-fan card shows the full names of up to five connections. They did not choose to be in the
+story. Before anything public, ask the person whether to keep the names, show first names only, or drop
+the card. Comment text never leaves `linkedin_stats.py`; only names and counts do.

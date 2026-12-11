@@ -47,3 +47,5 @@ Order inside a card is fixed: label, big, title, text, picture, quote, text2, sr
 - Keep titles under about 60 characters and `text` to two lines on a phone.
 - Put the honest caveat in `src` when a number is a lower bound or an estimate.
 - Numbers in data are numbers (`742`), not strings, so they get the right thousands separator.
+
+**Reveal (any card with `big`):** set `"reveal": true` (and optionally `"teaser": "?"`). The teaser shakes for about 2.5 s, then `big` pops in with confetti and the rows unblur. Use it for one surprise card, such as a top fan. Reduced motion shows the answer at once.
