@@ -39,6 +39,7 @@
 :root[data-look=midnight] .big,:root[data-look=midnight] h1,:root[data-look=midnight] h2{letter-spacing:-.045em}
 :root[data-look=midnight] .line{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 :root[data-look=midnight] .tA .big{padding:0 .12em .14em 0;margin-bottom:-.14em;background:linear-gradient(135deg,#418FFF,#9b51e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-look=midnight] .dots i.g,:root[data-look=midnight] .key b.g{background:#418FFF}
 :root[data-look=midnight] .looks button[aria-pressed=true]{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -111,6 +112,8 @@ p{margin:0;max-width:44ch}
 .dots i,.key b.n{background:color-mix(in srgb,var(--fg) 18%,transparent)}
 .dots i{aspect-ratio:1;border-radius:50%}
 .dots i.c,.key .c{background:var(--fg)}.dots i.g,.key .g{background:var(--alt)}
+.tA .dots i.g,.tA .key b.g{background:var(--hl)}
+:root[data-look=kvittering] .tA .dots i.g,:root[data-look=kvittering] .tA .key b.g{background:#ff6a3d}
 .card.on .dots i.c,.card.on .dots i.g{animation:pop .4s ease-out both}
 @keyframes pop{from{transform:scale(0)}}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
@@ -200,7 +203,7 @@ const pic={
  bars:c=>{const v=c.values||[],m=Math.max(1,...v.map(num)),lo=num(c.lowBelow),hi=c.labelAbove??Infinity;
   return `<div class="pic"><div class="months" style="grid-template-columns:repeat(${v.length||1},minmax(0,1fr))" role="img" aria-label="${esc(c.alt||'')}">`+v.map((x,i)=>`<div class="${num(x)<lo?'lo':''}" style="height:${Math.max(2,num(x)/m*88)}%"><em>${num(x)>=hi?fmt(x):''}</em><span>${esc((c.labels||[])[i]||'')}</span></div>`).join('')+'</div></div>'},
  dots:c=>{const g=(c.groups||[]).slice(0,2),total=num(c.total);let k=0;const cls=[];g.forEach((x,j)=>{for(let i=0;i<num(x.n)&&k<total;i++,k++)cls.push(j?'g':'c')});
-  const rest=total-k;const key=g.map((x,j)=>`<span><b class="${j?'g':'c'}"></b>${esc(x.label)} ${fmt(x.n)}</span>`).join('')+(c.restLabel?`<span><b class="n"></b>${esc(c.restLabel)} ${fmt(rest)}</span>`:'');
+  const rest=total-k;const key=g.map((x,j)=>`<span><b class="${j?'g':'c'}"></b>${esc(x.label)} ${fmt(x.show??x.n)}</span>`).join('')+(c.restLabel?`<span><b class="n"></b>${esc(c.restLabel)} ${fmt(c.restShow??rest)}</span>`:'');
   return `<div class="key">${key}</div><div class="pic" style="min-height:0"><div class="dots" role="img" aria-label="${esc(c.alt||'')}">`+Array.from({length:Math.min(total,3000)},(_,i)=>`<i class="${cls[i]||''}"></i>`).join('')+'</div></div>'},
  clock:c=>`<div class="pic"><div class="clockwrap" data-clock role="img" aria-label="${esc(c.alt||'')}"></div></div>`,
  rows:c=>rowsHtml(c.rows||[],num(c.highlight)||1,c.labelWidth,c.accent),
